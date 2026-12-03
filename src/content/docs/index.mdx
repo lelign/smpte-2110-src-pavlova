@@ -1,0 +1,46 @@
+---
+title: 2110 Toolkit
+description: The practical reference for SMPTE ST 2110 — from SDI to IP.
+template: splash
+hero:
+  tagline: The practical reference for broadcast engineers transitioning from SDI to IP. No vendor pitch — just clear, honest explanations with tools that actually help.
+  actions:
+    - text: SDI → IP Cheat Sheet
+      link: /guides/cheat-sheet/
+      icon: right-arrow
+      variant: primary
+    - text: Browse the Reference
+      link: /guides/what-is-st2110/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## What's Inside
+
+<CardGrid>
+	<Card title="SDI → IP Mapping" icon="right-arrow">
+		Every SDI concept mapped to its ST 2110 equivalent. Cables, routers, genlock, embedded audio — all translated.
+	</Card>
+	<Card title="New in IP" icon="star">
+		Concepts that have no SDI equivalent: SDP files, multicast, PTP domains, NMOS, traffic shaping. Explained for broadcast engineers.
+	</Card>
+	<Card title="Honest Comparison" icon="approve-check">
+		Where SDI is genuinely simpler and where IP clearly wins. No marketing — just the real trade-offs.
+	</Card>
+	<Card title="Standards Map" icon="document">
+		Which standard covers what, who publishes it, and whether it's free or paywalled. One page, all the links.
+	</Card>
+</CardGrid>
+
+## Who This Is For
+
+**Broadcast engineers** who know SDI inside out but need to understand the IP world. You know what genlock does — you need to know that PTP replaces it and how.
+
+**IT/network engineers** entering broadcast who need to understand why this isn't just "video over Ethernet." You know IGMP — you need to know why sub-microsecond timing matters.
+
+## What This Is Not
+
+This is not a vendor pitch. No product recommendations, no sponsored content. This is a community reference built by engineers, for engineers.
+
+The SMPTE standards themselves are paywalled ($75-225 each). This site teaches the *concepts* without reproducing the normative text, and points you to the free resources (RFCs, NMOS specs, VSF recommendations) wherever possible.

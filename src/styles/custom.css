@@ -1,0 +1,17 @@
+/* 2110 Toolkit — Custom Styles */
+
+/* Default to dark mode (broadcast engineers work in dark control rooms) */
+:root {
+	--sl-color-accent-low: #1a2744;
+	--sl-color-accent: #4a90d9;
+	--sl-color-accent-high: #b3d4fc;
+}
+
+/* Improve table readability */
+table {
+	font-size: 0.9em;
+}
+
+th {
+	white-space: nowrap;
+}

@@ -1,0 +1,42 @@
+sudo nano /etc/systemd/system/astro-toolkit.service
+
+    [Unit]
+    Description=Astro 2110 Toolkit Dev Server
+    After=network.target
+
+    [Service]
+    Type=simple
+    User=iru
+    WorkingDirectory=/home/iru/site_2110_toolkit/2110-Toolkit
+    # Явно вызываем Node.js из папки NVM и передаем ему запуск astro
+    ExecStart=/home/iru/.nvm/versions/node/v22.23.4/bin/node ./node_modules/.bin/astro dev --host
+    Restart=always
+    RestartSec=10
+    StandardOutput=syslog
+    StandardError=syslog
+    SyslogIdentifier=astro-toolkit
+    Environment=NODE_ENV=development
+
+    [Install]
+    WantedBy=multi-user.target
+
+# 1. Перезагрузить конфигурацию systemd
+sudo systemctl daemon-reload
+
+# 2. Включить автозапуск службы при загрузке системы
+sudo systemctl enable astro-toolkit.service
+
+# 3. Запустить службу прямо сейчас
+sudo systemctl start astro-toolkit.service
+
+sudo systemctl status astro-toolkit.service
+
+Посмотреть живые логи
+sudo journalctl -u astro-toolkit.service -f
+
+
+ручной запуск (без systemd)
+cd ~/site_2110_toolkit/2110-Toolkit
+nvm use 22
+npm run build
+npx astro dev --host
